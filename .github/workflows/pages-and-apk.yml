@@ -72,6 +72,43 @@ jobs:
           sed -i "s/versionName \"[^\"]*\"/versionName \"${{ steps.ver.outputs.name }}\"/" android/app/build.gradle
           sed -i 's|<string name="app_name">.*</string>|<string name="app_name">心流刷题</string>|' android/app/src/main/res/values/strings.xml
           sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">心流刷题</string>|' android/app/src/main/res/values/strings.xml
+      - name: 替换安卓桌面图标为「心流刷题」
+        run: |
+          if [ -f "icons/icon-512.png" ]; then
+            python3 - << 'PYEOF'
+          import os, subprocess
+          subprocess.run(["python3", "-m", "pip", "install", "-q", "pillow"], check=False)
+          from PIL import Image, ImageDraw
+          src = Image.open("icons/icon-512.png").convert("RGBA")
+          sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
+          fg_sizes = {"mdpi":108, "hdpi":162, "xhdpi":216, "xxhdpi":324, "xxxhdpi":432}
+          for d, sz in sizes.items():
+              out_dir = f"android/app/src/main/res/mipmap-{d}"
+              os.makedirs(out_dir, exist_ok=True)
+              im = src.resize((sz, sz), Image.LANCZOS)
+              im.save(f"{out_dir}/ic_launcher.png")
+              # 圆形图标
+              mask = Image.new("L", (sz, sz), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, sz-1, sz-1), fill=255)
+              rnd = Image.new("RGBA", (sz, sz), (0,0,0,0))
+              rnd.paste(im, (0, 0), mask)
+              rnd.save(f"{out_dir}/ic_launcher_round.png")
+              # 自适应前景图标（留安全边距防裁切）
+              fsz = fg_sizes[d]
+              fg = Image.new("RGBA", (fsz, fsz), (0,0,0,0))
+              inner = int(fsz * 0.78)
+              im_in = src.resize((inner, inner), Image.LANCZOS)
+              off = (fsz - inner) // 2
+              fg.paste(im_in, (off, off), im_in)
+              fg.save(f"{out_dir}/ic_launcher_foreground.png")
+          PYEOF
+            cat > android/app/src/main/res/values/ic_launcher_background.xml << 'XMLEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#C85A2B</color>
+          </resources>
+          XMLEOF
+          fi
       - name: 编译 Debug APK
         working-directory: android
         run: |

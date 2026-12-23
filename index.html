@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#d96b38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="民法心流刷记">
+<meta name="apple-mobile-web-app-title" content="心流刷题">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
-<title>民法心流翻卡刷记 · 全326题完整版</title>
+<title>心流刷题 · 民法全326题</title>
 <style>
 :root{
   --bg:#f6f3ed;
@@ -76,17 +76,17 @@ button,select,input{font-family:inherit}
   border-bottom:1px solid var(--line);
 }
 .topbar-in{
-  max-width:900px;margin:0 auto;padding:10px 14px;
+  max-width:900px;margin:0 auto;padding:7px 12px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .brand{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;flex:none}
 .brand-logo{
-  width:32px;height:32px;border-radius:10px;flex:none;
+  width:30px;height:30px;border-radius:9px;flex:none;overflow:hidden;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;font-size:16px;font-weight:800;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(200,90,43,.24);
+  box-shadow:0 3px 10px rgba(200,90,43,.22);
 }
+.brand-logo img{width:100%;height:100%;display:block;object-fit:cover}
 .brand-txt b{display:block;font-size:14.5px;letter-spacing:.2px;line-height:1.15;white-space:nowrap}
 .brand-txt span{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap}
 
@@ -237,7 +237,7 @@ body.in-study .wrap{padding-top:10px;padding-bottom:36px}
   border:1px solid var(--line);background:var(--surface);color:var(--ink);
   border-radius:10px;padding:5.5px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;
 }
-.study-fs{
+.study-fs{display:none!important;
   border:1px solid var(--line);background:var(--surface);color:var(--sub);
   border-radius:10px;padding:5.5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;
 }
@@ -581,7 +581,7 @@ html[data-theme="dark"] .am-dot.ok{background:#4ade80}
 html[data-theme="dark"] .am-dot.mid{background:#fbbf24}
 html[data-theme="dark"] .am-dot.bad{background:#f87171}
 
-/* ===== 丝滑 3D 翻转卡牌（SM-2 工坊） ===== */
+/* ===== 丝滑 3D 翻转卡牌（智能复习工坊） ===== */
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
 .rev-kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
 .rev-kpi b{display:block;font-size:21px;font-weight:800;line-height:1.15}
@@ -747,29 +747,29 @@ html[data-theme="dark"] .toast{background:rgba(242,237,230,.95);color:#141210}
 }
 .wm-focus-bar::-webkit-scrollbar{display:none}
 .wm-fchip{
-  border:1px solid var(--line);background:var(--surface2);color:var(--sub);
-  border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;
+  border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;
   cursor:pointer;white-space:nowrap;flex:none;transition:all .14s;
+  display:inline-flex;align-items:center;gap:5px;
 }
-.wm-fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.wm-viewport.tall{height:76vh !important}
+.wm-fdot{width:8px;height:8px;border-radius:99px;flex:none}
+.wm-fchip.on{background:var(--fc,var(--accent));border-color:var(--fc,var(--accent));color:#fff}
+.wm-fchip.on .wm-fdot{background:#fff !important}
 .wm-cam-anim{transition:transform .34s cubic-bezier(.22,.61,.36,1)}
 .wm-bldg-img{transition:filter .18s, opacity .18s;pointer-events:none}
-.wm-node.fog .wm-bldg-img{opacity:.82;filter:saturate(.68) drop-shadow(0 3px 5px rgba(32,26,20,.26))}
+.wm-node.fog .wm-bldg-img{opacity:.88;filter:saturate(.78) drop-shadow(0 3px 5px rgba(32,26,20,.24))}
 .wm-node.prog .wm-bldg-img,.wm-node.fight .wm-bldg-img{opacity:1;filter:drop-shadow(0 4px 7px rgba(32,26,20,.30))}
 .wm-node.done .wm-bldg-img{opacity:1;filter:saturate(1.08) drop-shadow(0 4px 9px rgba(31,157,107,.42))}
-.wm-node.sel .wm-bldg-img{filter:brightness(1.08) drop-shadow(0 0 10px rgba(217,107,56,.68))}
-.wm-node:hover .wm-bldg-img{filter:brightness(1.07) drop-shadow(0 5px 10px rgba(32,26,20,.38))}
+.wm-node.sel .wm-bldg-img{filter:brightness(1.09) drop-shadow(0 0 11px rgba(217,107,56,.75))}
+.wm-node:hover .wm-bldg-img{filter:brightness(1.06) drop-shadow(0 5px 10px rgba(32,26,20,.36))}
 .wm-wrap{
   position:relative;background:var(--surface);border:1px solid var(--line);
   border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
 }
 .wm-viewport{
-  position:relative;width:100%;height:clamp(390px, 60vh, 560px);
-  overflow:hidden;touch-action:none;cursor:grab;user-select:none;
-  background:
-    radial-gradient(circle at 1px 1px, color-mix(in srgb,var(--accent) 8%,transparent) 1px, transparent 0) 0 0/26px 26px,
-    linear-gradient(180deg, color-mix(in srgb,var(--info-l) 36%,var(--bg)) 0%, var(--bg) 100%);
+  position:relative;width:100%;aspect-ratio:1280/714;
+  overflow:hidden;touch-action:pan-y;cursor:default;user-select:none;
+  background:#bfe2e6;
 }
 html[data-theme="dark"] .wm-viewport{
   background:
@@ -830,7 +830,7 @@ html[data-theme="dark"] .wm-viewport{
 
 /* ===== 移动端精细适配（<= 680px） ===== */
 @media(max-width:680px){
-  .topbar-in{flex-wrap:wrap;gap:8px;padding:9px 12px}
+  .topbar-in{flex-wrap:wrap;gap:6px;padding:6px 10px}
   .brand{order:1}
   .top-acts{order:2;margin-left:auto}
   .brand-txt span{display:none}
@@ -886,10 +886,10 @@ html[data-theme="dark"] .wm-viewport{
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand" id="goHome">
-      <div class="brand-logo">法</div>
+      <div class="brand-logo"><img src="data:image/webp;base64,UklGRmoEAABXRUJQVlA4IF4EAADwFQCdASpgAGAAPkkgjUUioaEUeNTsKASEoGcAtyxMSq/gB8wNrf0N/0zjvE86U/mA/ZzqAegB/Vf9n1hfoAeWV+4fwb/uB6UjyEhgd1OY6qYmheOX6pJCfwG3knci404L0ie7Rj70z/kvndnKTxjIW4Qa75eJns3YamQNAISQSRTDBSf5XG+X/aGNoBy7g772b/hNWfLhr+F8YYxO8CRs5NiqR1VheZKLm6PuN3/5mZ7C31/3BGlAAP5tTH/+jD2f81HM9/+9gvui9/3xF6nNYBScx0n6g+Up3s4ro/h8pVX/HQL/ZjAHVSgbEl/p7/r55KMNsSA6RafvLa74UWJO91jdqylSJXiq0n1VqwIjiFoMJAjjCxep9VfieOLUYZ/kUhfNX0eUHJTl4iRGdNBDdOFlk2YF9tMGVrUBUqhaHytH/m0hnvmfC3nsFZecW6OMTlJ40gxBXoo/FaXfxhFtHLjYQ4B3vqyDUoAYL1CpWiR/UmwosJTC9NjlJyyTPPL6jUmn3v9wWRn+NHqZvE78MSeN9c1IQtmzHemgb3A4lhaVAvG73l3LbD2cVmbB+IDrRmG7GviIdDwBofeLwPGOK33z63m+9YUI2qCtpdfR/6GWVFdtbfN1qfbery4U7zUJuoUqTq17NUslR0kgyQ/KuTML4vT/8i87CUlzpI8nCvCqRou+hCEevv/2mdKu7CUWLUNPQK0wIE4qxsZ8WWoJSpLQ/TJS0Unpz2GZ4PS8Su3/wxFuXy2UtKyLFYcocQ42Kg6OulHA4msvv39gefjRsJNTFv66Oc6l+PIUNcsPzvInxkunCakCsqDsh6yckPHnCbrsglfI6fWaM1GKL+iosPdAC3Ky3ZHOu/1/tfJ7rehg6kMXE6ej6cD8asjimow1v0wGDynfugBic5TdUzjYIIEbev/Pa2th2UXv50Rvi2SSLUY9xCXqHo+dCT0qQ8x8m1qzH2M1/vlo43YciwwY/68Of7qQsHP7deAVVJ1JbykPcfwv5NdH77BdyJBxOn/Nji4l2eBE0R5ui80+HejICqJrKIehM+J+2SGsh2bKJdoJysGj775QlliJKbxpiJMRMJgwFaNBUxDcMxtc94992OF+rdkN0J26TpueME4ax4t5EIPJR9L1HHVq2x2nlcgrqVJSFuph1mf8DKQlwXtXae1jWjs5XjBZDsVjJnqDYnxscvE1ZgVy8WzWP/VLMoWP9LNkpRT/TOo/HuObyvSCE80vnhrFMTLDM7wR3bqtKK2tKrwiDkjibfgkLNM8cZRFgLzDGYc1TvZaPGwPA9xdlwpsOQjfFzlz3hIYAc8NIwOdEH5XqAgzwPKt6e7foZBR9TWm11pk7jfs0anrCc/jhLSKmIOv7rTrAEWYHUkDBh02hpp9FJjC9LHB4rk8KSP8zJR95FyX6kmchKLagLL4T9d7BAi1VQn/K6jt/sMx+lkWCBCCgeh4h8BDEjTFTe+kXCDe1jLbqxVYhgAAAA==" alt="心流刷题"></div>
       <div class="brand-txt">
-        <b>民法心流翻卡刷记</b>
-        <span>全 326 题 · 2,881 张 3D 记忆卡 · v1.8</span>
+        <b>心流刷题</b>
+        <span>民法 326 题 · v1.9</span>
       </div>
     </div>
     <nav class="tabs" aria-label="主导航">
@@ -898,7 +898,6 @@ html[data-theme="dark"] .wm-viewport{
       <button type="button" class="tab-btn" data-nav="review">翻卡复习<span class="tab-badge" id="navBadge" style="display:none">0</span></button>
     </nav>
     <div class="top-acts">
-      <button type="button" class="icon-btn" id="fsBtn" title="全屏显示">⛶ 全屏</button>
       <button type="button" class="icon-btn" id="syncBtn" title="同步与备份进度">☁️</button>
       <button type="button" class="icon-btn" id="themeToggle" title="切换日间/夜间模式">🌙</button>
       <button type="button" class="icon-btn" id="resetBtn" title="重置学习进度">↺</button>
@@ -1269,7 +1268,7 @@ function renderTrapsHtml(traps){
   return `<div class="rule-card"><div class="lbl">⚠️ 命题陷阱与纠偏</div><div class="trap-grid">${items}</div></div>`;
 }
 
-/* ===== 核心算法：掌握状态 + SM-2 ===== */
+/* ===== 核心算法：掌握状态 + 智能复习 ===== */
 function qState(q){
   const c = Number(q.c);
   const w = state.wb[c];
@@ -1446,7 +1445,7 @@ function renderHome(){
   const circ = 2 * Math.PI * 42;
   const dash = circ * (1 - s.pct / 100);
   const nextNeed = DATA.filter(q => qState(q) !== 'ok').map(q => q.c);
-  const ctaLabel = s.ok === s.total ? '重新巩固全部' : (s.ok === 0 ? '开始心流刷记' : `继续攻克 (${nextNeed.length})`);
+  const ctaLabel = s.ok === s.total ? '重新巩固全部' : (s.ok === 0 ? '开始心流刷题' : `继续攻克 (${nextNeed.length})`);
   const ctaList = s.ok === s.total ? DATA.map(q => q.c) : nextNeed;
 
   const kw = homeSearch.trim().toLowerCase();
@@ -1477,9 +1476,8 @@ function renderHome(){
   document.getElementById('app').innerHTML = `
     <section class="hero">
       <div>
-        <div class="hero-tag">✨ 全 326 题 · 4 步记忆闭环</div>
-        <h1>做题 → 秒懂 → 翻卡快检 → 3D 复习</h1>
-        <p>收录 18 大考点与 <b>${s.cardsTot} 张 3D 记忆卡</b>，答完即翻卡快检，错题连对 2 次毕业。</p>
+        <h1>民法全 ${s.total} 题</h1>
+        <p>18 个考点 · <b>${s.cardsTot} 张记忆卡</b> · 错题连对 2 次掌握</p>
         <div class="hero-btns">
           <button type="button" class="btn-pri" id="btnStartFlow">🚀 ${ctaLabel}</button>
           <button type="button" class="btn-sec" id="btnGoReview">🎴 翻卡 (${s.cardsDue + s.wrongActive})</button>
@@ -1502,12 +1500,6 @@ function renderHome(){
       </div>
     </section>
 
-    <div class="flow-strip">
-      <div class="flow-step"><div class="flow-num">1</div><div><b>主动提取</b><span>先做真题找盲区</span></div></div>
-      <div class="flow-step"><div class="flow-num">2</div><div><b>分层秒懂</b><span>口诀→故事→法条</span></div></div>
-      <div class="flow-step"><div class="flow-num">3</div><div><b>翻卡快检</b><span>3D 判断卡巩固</span></div></div>
-      <div class="flow-step"><div class="flow-num">4</div><div><b>间隔复现</b><span>SM-2 错题2连对</span></div></div>
-    </div>
 
     <div class="sec-h">
       <h2>📚 题库速览</h2>
@@ -1698,7 +1690,6 @@ function renderStudy(slideCls){
         <div class="study-prog"><i style="width:${pct}%"></i></div>
         <span class="study-cnt">${studyIdx+1} / ${studyQueue.length}</span>
       </div>
-      <button type="button" class="study-fs" id="studyFsBtn" title="${fsActive()?'退出全屏':'全屏显示'}">${fsActive()?'退出':'⛶'}</button>
     </div>
     <article class="study-card ${slideCls||''}" id="studyCard">
       <div class="q-meta">
@@ -1723,8 +1714,6 @@ function renderStudy(slideCls){
   `;
 
   document.getElementById('btnBackHome').onclick = () => setNav('home');
-  const sfs = document.getElementById('studyFsBtn');
-  if(sfs) sfs.onclick = toggleFs;
   if(!studySubmitted){
     document.querySelectorAll('.opt').forEach(el => {
       el.onclick = () => {
@@ -1884,16 +1873,22 @@ const MINFA_NODES = {
   m17: { x:348, y:474, h:120, zone:'家事城' }
 };
 // 手机/电脑一键聚焦片区预设（cx, cy 为目标中心点，s 为放大倍数）
+const WM_ZONE_COLORS = {
+  '总则高地': '#2b6cb0',
+  '合同联邦': '#d97706',
+  '物权王国': '#1f8a5b',
+  '救济与侵权岛': '#c84b46',
+  '家事城': '#c04f86'
+};
 const WM_REGIONS = [
-  { id:'all',  label:'全景', cx:640, cy:357, s:1.0 },
-  { id:'gen',  label:'总则', cx:340, cy:242, s:2.25 },
-  { id:'con',  label:'合同', cx:642, cy:392, s:2.2 },
-  { id:'prop', label:'物权', cx:976, cy:236, s:2.2 },
-  { id:'tort', label:'侵权', cx:924, cy:534, s:2.05 },
-  { id:'fam',  label:'家事', cx:352, cy:486, s:2.1 }
+  { id:'all',  label:'全景', cx:640, cy:357, s:1.0,  color:'#c85a2b' },
+  { id:'gen',  label:'总则', cx:340, cy:238, s:2.15, color:'#2b6cb0' },
+  { id:'con',  label:'合同', cx:642, cy:388, s:2.15, color:'#d97706' },
+  { id:'prop', label:'物权', cx:976, cy:234, s:2.15, color:'#1f8a5b' },
+  { id:'tort', label:'侵权', cx:924, cy:534, s:2.0,  color:'#c84b46' },
+  { id:'fam',  label:'家事', cx:352, cy:480, s:2.05, color:'#c04f86' }
 ];
 let wmFocus = 'all';
-let wmTall = false;
 const MINFA_EDGES = [
   ['m0','m1'], ['m1','m13'], ['m1','m10'],
   ['m13','m12'], ['m13','m11'], ['m13','m14'], ['m13','m17'],
@@ -1954,7 +1949,7 @@ function renderWorldSheetHtml(byTopic, layout){
     <div class="wm-sh-top">
       <div>
         <h3 class="wm-sh-t"><i class="tc-dot" style="background:${tp.color}"></i>${esc(tp.name)} <span class="chip">${esc(statusTxt)}</span></h3>
-        <div class="wm-sh-sub">${esc(nodeMeta.zone || activeBankName)} · ${tp.ok}/${tp.items.length} 题已掌握 · 记忆卡 ${cs.pct}%</div>
+        <div class="wm-sh-sub"><span style="display:inline-flex;align-items:center;gap:4px;font-weight:700;color:${WM_ZONE_COLORS[nodeMeta.zone]||'var(--sub)'}"><i style="width:7px;height:7px;border-radius:99px;background:${WM_ZONE_COLORS[nodeMeta.zone]||'var(--sub)'};display:inline-block"></i>${esc(nodeMeta.zone || activeBankName)}</span> · ${tp.ok}/${tp.items.length} 题已掌握 · 记忆卡 ${cs.pct}%</div>
       </div>
       <div class="wm-sh-pct" style="color:${pctColor}">${st.pct}<small style="font-size:12px">%</small></div>
     </div>
@@ -2012,18 +2007,20 @@ function renderWorldMapHtml(byTopic){
     const spUri = layout.bg ? (BUILDING_SPRITES[k] || '') : '';
     const txtColor = st.code === 'done' ? 'var(--ok)' : (st.code === 'fight' ? 'var(--bad)' : (st.code === 'prog' ? 'var(--mid)' : 'var(--muted)'));
     if(spUri){
+      const zc = WM_ZONE_COLORS[n.zone] || '#b89572';
       const bh = n.h || (tot >= 35 ? 106 : (tot >= 10 ? 84 : 72));
       const bw = Math.round(bh * 1.12);
       const pillY = Math.round(bh / 2) - 4;
-      const pillW = Math.max(76, tp.name.length * 14 + 22);
+      const pillW = Math.max(82, tp.name.length * 14 + 30);
       return `<g class="wm-node ${st.code} ${sel?'sel':''}" data-wmk="${k}" transform="translate(${n.x},${n.y})">
-        <ellipse class="wm-node-sel" cx="0" cy="${Math.round(bh*0.36)}" rx="${Math.round(bw*0.44)}" ry="${Math.round(bh*0.18)}" fill="var(--accent)" fill-opacity="0.28"/>
+        <ellipse class="wm-node-sel" cx="0" cy="${Math.round(bh*0.36)}" rx="${Math.round(bw*0.44)}" ry="${Math.round(bh*0.18)}" fill="${zc}" fill-opacity="0.34"/>
         <image class="wm-bldg-img" href="${spUri}" x="${-bw/2}" y="${-bh/2}" width="${bw}" height="${bh}" preserveAspectRatio="xMidYMid meet"/>
         ${st.code === 'done' ? `<text x="0" y="${-bh/2 - 2}" font-size="18" text-anchor="middle" style="pointer-events:none">🚩</text>` : ''}
         ${st.badge ? `<g transform="translate(${Math.round(bw*0.30)},${-Math.round(bh*0.26)})"><circle r="11" fill="var(--bad)" stroke="#fff" stroke-width="2"/><text y="4" class="wm-node-badge-t">${esc(st.badge)}</text></g>` : ''}
         <g transform="translate(0,${pillY})">
-          <rect x="${-pillW/2}" y="0" width="${pillW}" height="24" rx="7" fill="rgba(255,250,242,0.95)" stroke="${st.code==='done'?'#1f9d6b':(st.code==='fight'?'#c84b46':(sel?'#d96b38':'#b89572'))}" stroke-width="${sel?2:1.2}"/>
-          <text y="16" font-size="12.5" font-weight="800" fill="#2c2117" text-anchor="middle" style="pointer-events:none">${esc(tp.name)}</text>
+          <rect x="${-pillW/2}" y="0" width="${pillW}" height="24" rx="12" fill="rgba(255,253,248,0.96)" stroke="${zc}" stroke-width="${sel?2.6:1.8}"/>
+          <circle cx="${-pillW/2 + 10}" cy="12" r="4" fill="${zc}"/>
+          <text x="5" y="16.5" font-size="12.5" font-weight="800" fill="#261d14" text-anchor="middle" style="pointer-events:none">${esc(tp.name)}</text>
         </g>
       </g>`;
     }
@@ -2048,20 +2045,14 @@ function renderWorldMapHtml(byTopic){
   }).join('');
 
   const focusBar = layout.bg ? `<div class="wm-focus-bar" id="wmFocusBar">
-    ${WM_REGIONS.map(r => `<button type="button" class="wm-fchip ${wmFocus===r.id?'on':''}" data-wmf="${r.id}">${esc(r.label)}</button>`).join('')}
+    ${WM_REGIONS.map(r => `<button type="button" class="wm-fchip ${wmFocus===r.id?'on':''}" data-wmf="${r.id}" style="--fc:${r.color}">${r.id==='all'?'':`<i class="wm-fdot" style="background:${r.color}"></i>`}${esc(r.label)}</button>`).join('')}
   </div>` : '';
   return `<div class="wm-wrap">
     ${focusBar}
-    <div class="wm-viewport ${wmTall?'tall':''}" id="wmViewport">
+    <div class="wm-viewport" id="wmViewport" ${layout.bg?'':`style="aspect-ratio:${layout.W}/${layout.H};background:var(--surface2)"`}>
       <div class="wm-hud">
         <span class="wm-pill">🚩 ${doneCnt}/${keys.length}</span>
         ${fightCnt ? `<span class="wm-pill" style="color:var(--bad)">⚔️ 错题 ${fightCnt}</span>` : ''}
-      </div>
-      <div class="wm-ctrls">
-        <button type="button" class="wm-ctrl-btn" id="wmTallBtn" title="展开大图" style="font-size:13px">${wmTall?'⤡':'⤢'}</button>
-        <button type="button" class="wm-ctrl-btn" id="wmZoomIn" title="放大">＋</button>
-        <button type="button" class="wm-ctrl-btn" id="wmZoomOut" title="缩小">－</button>
-        <button type="button" class="wm-ctrl-btn" id="wmReset" title="居中复原" style="font-size:12.5px">⌖</button>
       </div>
       <svg class="wm-svg" id="wmSvg" viewBox="0 0 ${layout.W} ${layout.H}" preserveAspectRatio="xMidYMid meet">
         <g id="wmCamera" transform="translate(${wmView.x},${wmView.y}) scale(${wmView.s})">
@@ -2083,36 +2074,7 @@ function bindWorldMap(byTopic){
   const applyCam = () => { cam.setAttribute('transform', `translate(${wmView.x.toFixed(1)},${wmView.y.toFixed(1)}) scale(${wmView.s.toFixed(2)})`); };
   applyCam();
 
-  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
-  vp.addEventListener('pointerdown', e => {
-    if(e.target.closest('.wm-ctrls')) return;
-    dragging = true; moved = false;
-    sx = e.clientX; sy = e.clientY; ox = wmView.x; oy = wmView.y;
-    vp.classList.add('grabbing');
-    try{ vp.setPointerCapture(e.pointerId); }catch(_){}
-  });
-  vp.addEventListener('pointermove', e => {
-    if(!dragging) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if(Math.hypot(dx, dy) > 4) moved = true;
-    const rect = vp.getBoundingClientRect();
-    const layout = getWorldLayout();
-    const scaleRatio = layout.W / Math.max(1, rect.width);
-    wmView.x = ox + dx * scaleRatio;
-    wmView.y = oy + dy * scaleRatio;
-    applyCam();
-  });
-  const endDrag = () => { dragging = false; vp.classList.remove('grabbing'); };
-  vp.addEventListener('pointerup', endDrag);
-  vp.addEventListener('pointercancel', endDrag);
-
-  vp.addEventListener('wheel', e => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 1.12 : 0.89;
-    wmView.s = Math.max(0.65, Math.min(2.3, wmView.s * delta));
-    applyCam();
-  }, { passive: false });
-
+  let moved = false;
   const focusToRegion = (rid, animate) => {
     const layout = getWorldLayout();
     const r = WM_REGIONS.find(x => x.id === rid) || WM_REGIONS[0];
@@ -2130,61 +2092,6 @@ function bindWorldMap(byTopic){
   document.querySelectorAll('.wm-fchip').forEach(btn => {
     btn.onclick = () => focusToRegion(btn.dataset.wmf, true);
   });
-  const tallBtn = document.getElementById('wmTallBtn');
-  if(tallBtn) tallBtn.onclick = () => {
-    wmTall = !wmTall;
-    vp.classList.toggle('tall', wmTall);
-    tallBtn.textContent = wmTall ? '⤡' : '⤢';
-  };
-  // 双指捏合缩放
-  let lastPinch = 0;
-  vp.addEventListener('touchstart', e => {
-    if(e.touches.length === 2){
-      lastPinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    }
-  }, { passive: true });
-  vp.addEventListener('touchmove', e => {
-    if(e.touches.length === 2 && lastPinch > 0){
-      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      const ratio = d / lastPinch;
-      lastPinch = d;
-      const ns = Math.max(0.75, Math.min(3.0, wmView.s * ratio));
-      const layout = getWorldLayout();
-      const cx = layout.W / 2, cy = layout.H / 2;
-      const k = ns / wmView.s;
-      wmView.x = cx - (cx - wmView.x) * k;
-      wmView.y = cy - (cy - wmView.y) * k;
-      wmView.s = ns;
-      applyCam();
-    }
-  }, { passive: true });
-  vp.addEventListener('touchend', () => { lastPinch = 0; }, { passive: true });
-  // 双击快速放大/还原
-  let lastTap = 0;
-  vp.addEventListener('dblclick', e => {
-    if(e.target.closest('.wm-node') || e.target.closest('.wm-ctrls')) return;
-    if(wmView.s > 1.35) focusToRegion('all', true);
-    else { wmView.s = 2.0; applyCam(); }
-  });
-  document.getElementById('wmZoomIn').onclick = () => {
-    const layout = getWorldLayout();
-    const ns = Math.min(3.0, wmView.s * 1.25);
-    const k = ns / wmView.s;
-    wmView.x = layout.W/2 - (layout.W/2 - wmView.x) * k;
-    wmView.y = layout.H/2 - (layout.H/2 - wmView.y) * k;
-    wmView.s = ns;
-    applyCam();
-  };
-  document.getElementById('wmZoomOut').onclick = () => {
-    const layout = getWorldLayout();
-    const ns = Math.max(0.75, wmView.s / 1.25);
-    const k = ns / wmView.s;
-    wmView.x = layout.W/2 - (layout.W/2 - wmView.x) * k;
-    wmView.y = layout.H/2 - (layout.H/2 - wmView.y) * k;
-    wmView.s = ns;
-    applyCam();
-  };
-  document.getElementById('wmReset').onclick = () => focusToRegion('all', true);
 
   const bindSheet = () => {
     const startBtn = document.getElementById('wmStartBtn');
@@ -2390,7 +2297,7 @@ function renderMapTopic(){
   });
 }
 
-/* ===== 4. 丝滑 3D 翻卡工坊（SM-2） ===== */
+/* ===== 4. 丝滑 3D 翻卡工坊（智能复习） ===== */
 function prepareRevQueue(mode, typeFilter, topicFilter){
   const all = buildAllCards(typeFilter, topicFilter, mode === 'wrong');
   const now = Date.now();
@@ -2736,7 +2643,7 @@ async function gistPush(silent){
   const cfg = document.getElementById('syGistTok') ? saveGistCfg() : loadGistCfg();
   if(!cfg.token){ if(!silent) showToast('请先填写 GitHub Token'); return; }
   const body = {
-    description: '民法全326题 心流翻卡刷记版 进度同步',
+    description: '心流刷题 民法全326题 进度同步',
     public: false,
     files: { 'minfa326_progress.json': { content: JSON.stringify(exportPayload()) } }
   };
@@ -2894,8 +2801,8 @@ function updateBrandHeader(){
   const bEl = document.querySelector('.brand-txt b');
   const sEl = document.querySelector('.brand-txt span');
   const st = overallStats();
-  if(bEl) bEl.textContent = activeBankId === BUILTIN_ID ? '民法心流翻卡刷记' : `${activeBankName} · 刷记`;
-  if(sEl) sEl.textContent = `全 ${DATA.length} 题 · ${st.cardsTot.toLocaleString()} 张 3D 记忆卡 · ${APP_VERSION}`;
+  if(bEl) bEl.textContent = activeBankId === BUILTIN_ID ? '心流刷题' : `${activeBankName} · 刷题`;
+  if(sEl) sEl.textContent = `${DATA.length} 题 · ${APP_VERSION}`;
 }
 function switchActiveBank(bank){
   if(!bank || bank.id === BUILTIN_ID){
@@ -2991,8 +2898,14 @@ function downloadBankTemplate(){
 }
 
 /* ===== 版本信息与更新记录 ===== */
-const APP_VERSION = 'v1.8';
+const APP_VERSION = 'v1.9';
 const CHANGELOG = [
+  { v:'v1.9', dt:'2026-12-23', items:[
+    'App 正式更名为「心流刷题」，换装全新手绘风专属图标',
+    '地图容器改为贴合地图比例（消除上下空白），禁用自由拖动/捏合避免误触滚动，保留顶部分岛一键放大',
+    '5 大章节启用专属分区色（总则蓝/合同橙/物权绿/侵权红/家事粉），交界考点归属一眼看清',
+    '移除顶部与答题页全屏按钮、精简顶部导航栏与首页冗余文字，晦涩的 SM-2 统一改为「智能复习」'
+  ]},
   { v:'v1.8', dt:'2026-12-23', items:[
     '「民法大陆」重做为：纯净无建筑 5 岛底图 + 18 座一一对应 Q 版主题建筑',
     '彻底去掉无关装饰房子，每座建筑本身就是考点按钮，正下方木牌直标考点名',
@@ -3035,7 +2948,7 @@ const CHANGELOG = [
     '修复易混对比 [object Object] 显示问题及手机端顶栏/标签跨行换行'
   ]},
   { v:'v1.0', dt:'2026-12-21', items:[
-    '整合全 326 道民法真题与 2,881 张 SM-2 真 3D 翻面记忆卡',
+    '整合全 326 道民法真题与 2,881 张 智能复习 真 3D 翻面记忆卡',
     '实现错题连对 2 次自动毕业、今日复习队列、考试地图与日夜模式'
   ]}
 ];
@@ -3146,7 +3059,6 @@ document.getElementById('syGistPull').onclick = () => gistPull(false);
   const el = document.getElementById(id);
   if(el) el.onchange = saveGistCfg;
 });
-document.getElementById('fsBtn').onclick = toggleFs;
 document.querySelectorAll('#expFloatBar .exp-tab').forEach(b => {
   b.onclick = () => switchExpTabGlobal(b.dataset.et);
 });

@@ -1,6 +1,6 @@
 {
   "name": "minfa-flow-app",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "description": "民法心流翻卡刷记 Capacitor Android 打包工程",
   "dependencies": {

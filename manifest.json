@@ -1,7 +1,7 @@
 {
-  "name": "民法心流翻卡刷记",
-  "short_name": "民法刷记",
-  "description": "全 326 道民法真题、2,881 张 SM-2 3D 翻卡记忆、民法大陆游戏地图、多科题库导入与进度同步。",
+  "name": "心流刷题",
+  "short_name": "心流刷题",
+  "description": "全 326 道民法真题、2,881 张智能 3D 翻卡记忆、分色民法大陆地图、多科题库导入与进度同步。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

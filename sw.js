@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mf-flow-v1.9';
+const CACHE_NAME = 'mf-flow-v2.0';
 const ASSETS = [
   './',
   './index.html',

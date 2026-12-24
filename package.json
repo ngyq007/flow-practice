@@ -1,6 +1,6 @@
 {
   "name": "flow-practice",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "private": true,
   "description": "心流刷题 Capacitor Android 打包工程",
   "dependencies": {

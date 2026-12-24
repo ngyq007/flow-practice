@@ -1151,7 +1151,30 @@ html[data-theme="dark"] .wm-viewport{
 .kg-full .kg-legend{ margin-top:4px; padding-top:4px; font-size:10px; gap:8px; }
 .wm-sheet.compact{ margin-top:6px; padding:9px 11px; border-radius:13px; }
 .wm-sheet.compact .wm-sh-top{ margin-bottom:6px; }
-.wm-sheet.compact .wm-sh-rel{ display:none; }
+.wm-sheet.compact .wm-sh-rel{
+  display:flex !important;
+  align-items:center;
+  gap:5px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  margin:5px 0 6px !important;
+  padding:1px 0;
+  white-space:nowrap;
+}
+.wm-sheet.compact .wm-sh-rel::-webkit-scrollbar{ display:none; }
+.wm-sheet.compact .wm-sh-rel > span{ font-size:10.5px; color:var(--sub); flex:none; }
+.wm-sheet.compact .wm-rel-chip{
+  flex:none;
+  font-size:10.5px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--ink);
+  cursor:pointer;
+}
 .wm-sheet.compact .wm-sh-btns{ margin-top:7px; gap:7px; }
 .wm-sheet.compact .wm-sh-btns .btn-pri,.wm-sheet.compact .wm-sh-btns .btn-sec{ padding:8px 10px; font-size:12.5px; }
 
@@ -2002,6 +2025,503 @@ body.in-study .wrap{
   font-family:inherit;
 }
 .q-redo-pill:active{transform:scale(.96);color:var(--accent);border-color:var(--accent)}
+
+
+/* ===== v2.0: 知识图谱严丝合缝贴合上下板块锚点 + 首页自适应密度 ===== */
+body.in-map-world .kg-wrap.kg-full{
+  flex:1 1 0 !important;
+  min-height:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  gap:0 !important;
+  padding:6px !important;
+  overflow:hidden !important;
+}
+body.in-map-world .kg-anchors.top{
+  margin-bottom:0 !important;
+  position:relative;
+  z-index:2;
+}
+body.in-map-world .kg-anchors.bot{
+  margin-top:0 !important;
+  position:relative;
+  z-index:2;
+}
+body.in-map-world .kg-full .kg-svg-box{
+  flex:0 1 auto !important;
+  width:100% !important;
+  min-height:0 !important;
+  aspect-ratio:360 / 430 !important;
+  max-height:calc(100dvh - 285px - env(safe-area-inset-bottom, 0px)) !important;
+  margin:0 auto !important;
+  overflow:hidden !important;
+}
+body.in-map-world .kg-full .kg-svg{
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+}
+body.in-map-world .wm-sheet.compact{
+  flex:none !important;
+  margin-top:6px !important;
+  padding:8px 10px 9px !important;
+}
+.home-ten-grid{
+  grid-template-rows:repeat(var(--hrows, 5), minmax(0, 1fr)) !important;
+  gap:6px !important;
+}
+.q-tile.compact{
+  padding:7px 8px 6px !important;
+  gap:2px !important;
+}
+
+
+/* ===== v2.0: 分类方框规整泡泡版知识图谱（零乱线、全屏幕适配） ===== */
+.kg-bento{
+  flex:1 1 0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  overflow:hidden;
+}
+.kg-row{
+  display:grid;
+  gap:7px;
+  min-height:0;
+}
+.kg-row.r-top{ flex:1.55 1 0; grid-template-columns:1fr; }
+.kg-row.r-mid{ flex:1.05 1 0; grid-template-columns:1fr 1fr; }
+.kg-row.r-bot{ flex:1.05 1 0; grid-template-columns:2.45fr 1fr; }
+.kg-row.r-custom{ flex:1 1 0; grid-template-columns:1fr; }
+
+.kg-box{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  min-width:0;
+  border-radius:14px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  overflow:hidden;
+  transition:opacity .18s, border-color .18s, box-shadow .18s;
+}
+.kg-box.dim{ opacity:.34; }
+.kg-box.on{ box-shadow:0 4px 16px rgba(0,0,0,.09); }
+.kg-box-hd{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:5px 9px;
+  border:none;
+  width:100%;
+  color:#fff;
+  cursor:pointer;
+  font-family:inherit;
+  text-align:left;
+}
+.kg-box-hd b{
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  white-space:nowrap;
+}
+.kg-box-hd span{
+  font-size:10.5px;
+  font-weight:700;
+  opacity:.92;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.kg-box-body{
+  flex:1 1 0;
+  min-height:0;
+  display:grid;
+  align-items:center;
+  justify-items:center;
+  gap:5px 6px;
+  padding:7px 6px;
+  overflow:hidden;
+}
+.kg-box-body.c4{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.kg-box-body.c3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.kg-box-body.c1{ grid-template-columns:1fr; }
+.kg-box-body.cauto{ grid-template-columns:repeat(auto-fit, minmax(62px, 1fr)); }
+
+.kg-bb-btn{
+  position:relative;
+  border:none;
+  background:transparent;
+  padding:3px;
+  border-radius:50%;
+  cursor:pointer;
+  font-family:inherit;
+  width:100%;
+  max-width:68px;
+  aspect-ratio:1 / 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .14s, box-shadow .16s;
+}
+.kg-bb-btn:active{ transform:scale(.95); }
+.kg-bb-btn.sel{
+  transform:scale(1.06);
+  box-shadow:0 0 0 3px var(--bb-glow, rgba(200,90,43,.38));
+}
+.kg-bb-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(#16a34a calc(var(--pct, 0) * 1%), rgba(128,128,128,.16) 0);
+}
+.kg-bb-core{
+  position:relative;
+  z-index:1;
+  width:calc(100% - 6px);
+  height:calc(100% - 6px);
+  border-radius:50%;
+  background:var(--bb-col, #2b6cb0);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:3px;
+  text-align:center;
+  line-height:1.12;
+  border:1.5px solid var(--surface);
+  overflow:hidden;
+}
+.kg-bb-nm{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.kg-bb-pct{
+  font-size:8.5px;
+  font-weight:800;
+  opacity:.92;
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.kg-bb-pct.ok{ color:#dcfce7; opacity:1; }
+.kg-bb-bad{
+  position:absolute;
+  top:-1px;
+  right:-1px;
+  z-index:3;
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:99px;
+  background:#dc2626;
+  color:#fff;
+  font-size:9px;
+  font-weight:900;
+  line-height:16px;
+  text-align:center;
+  border:1.5px solid var(--surface);
+}
+@media (max-width:420px){
+  .kg-bb-btn{ max-width:58px; }
+  .kg-bb-nm{ font-size:9.5px; }
+  .kg-bb-pct{ font-size:8px; }
+  .kg-box-hd{ padding:4px 7px; }
+  .kg-box-hd b{ font-size:11.5px; }
+  .kg-box-hd span{ font-size:9.5px; }
+  .kg-box-body{ padding:5px 4px; gap:4px; }
+}
+@media (min-width:680px){
+  .kg-bb-btn{ max-width:76px; }
+  .kg-bb-nm{ font-size:11px; }
+  .kg-bb-pct{ font-size:9.5px; }
+}
+
+
+/* ===== v2.0: 股票式权重矩阵热力图 (Treemap) ===== */
+.tm-outer{
+  flex:1 1 0;
+  min-height:0;
+  position:relative;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--line);
+  border:1.5px solid var(--line);
+}
+.tm-sector{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  border:1.5px solid var(--surface);
+  overflow:hidden;
+  transition:opacity .18s;
+}
+.tm-sector.dim{ opacity:.32; }
+.tm-sec-hd{
+  flex:none;
+  height:18px;
+  padding:0 5px;
+  border:none;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  color:#fff;
+  cursor:pointer;
+  font-family:inherit;
+  line-height:1;
+  overflow:hidden;
+}
+.tm-sec-hd b{
+  font-size:10.5px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.tm-sec-hd span{
+  font-size:9px;
+  font-weight:700;
+  opacity:.9;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.tm-sec-body{
+  flex:1 1 0;
+  min-height:0;
+  position:relative;
+  width:100%;
+}
+.tm-tile{
+  position:absolute;
+  box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.55);
+  margin:0;
+  padding:3px 3px 4px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  cursor:pointer;
+  font-family:inherit;
+  overflow:hidden;
+  line-height:1.12;
+  transition:filter .12s, box-shadow .14s;
+}
+.tm-tile:hover{ filter:brightness(1.07); }
+.tm-tile:active{ filter:brightness(.94); }
+.tm-tile.sel{
+  z-index:5;
+  box-shadow:inset 0 0 0 2.5px #fff, 0 0 0 1.5px var(--ink);
+  filter:brightness(1.08);
+}
+.tm-t-nm{
+  font-weight:800;
+  letter-spacing:-.01em;
+  word-break:break-word;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+.tm-t-sub{
+  margin-top:2px;
+  font-weight:700;
+  opacity:.93;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.tm-t-prog{
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:3px;
+  background:#4ade80;
+  pointer-events:none;
+}
+.tm-t-bad{
+  position:absolute;
+  top:2px;
+  right:2px;
+  min-width:13px;
+  height:13px;
+  padding:0 3px;
+  border-radius:99px;
+  background:#dc2626;
+  color:#fff;
+  font-size:8px;
+  font-weight:900;
+  line-height:13px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.85);
+}
+.tm-tile.sz-lg .tm-t-nm{ font-size:13.5px; }
+.tm-tile.sz-lg .tm-t-sub{ font-size:10.5px; }
+.tm-tile.sz-md .tm-t-nm{ font-size:11px; }
+.tm-tile.sz-md .tm-t-sub{ font-size:9px; }
+.tm-tile.sz-sm .tm-t-nm{ font-size:9px; -webkit-line-clamp:2; }
+.tm-tile.sz-sm .tm-t-sub{ font-size:8px; margin-top:1px; }
+.tm-tile.sz-xs .tm-t-nm{ font-size:8px; -webkit-line-clamp:1; }
+.tm-tile.sz-xs .tm-t-sub{ display:none; }
+[data-theme="dark"] .tm-sector{ border-color:#141210; }
+[data-theme="dark"] .tm-tile{ border-color:rgba(20,18,16,.62); }
+
+
+/* ===== v2.0: 柔和半透明马卡龙矩阵图覆写（无红无粉，深字清爽） ===== */
+.tm-outer{
+  background:var(--surface) !important;
+  border-color:var(--line) !important;
+}
+.tm-sector{
+  border:1.5px solid var(--surface) !important;
+  background:transparent !important;
+}
+.tm-sec-hd{
+  color:var(--ink) !important;
+  backdrop-filter:blur(4px);
+}
+.tm-sec-hd span{
+  color:var(--ink) !important;
+  opacity:.78 !important;
+}
+.tm-tile{
+  border:1px solid rgba(255,255,255,.72) !important;
+  color:var(--ink) !important;
+}
+.tm-t-nm{
+  text-shadow:none !important;
+  color:var(--ink) !important;
+}
+.tm-t-sub{
+  text-shadow:none !important;
+  color:var(--sub) !important;
+  opacity:.95 !important;
+}
+.tm-tile.sel{
+  box-shadow:inset 0 0 0 2px var(--ink), 0 0 0 1px rgba(255,255,255,.8) !important;
+  filter:saturate(1.18) !important;
+}
+.tm-t-prog{
+  background:rgba(46,160,112,.78) !important;
+}
+.tm-t-bad{
+  background:rgba(217,130,88,.88) !important;
+  border-color:rgba(255,255,255,.9) !important;
+}
+[data-theme="dark"] .tm-tile{
+  border-color:rgba(30,27,24,.72) !important;
+}
+[data-theme="dark"] .tm-sec-hd{
+  color:#f5f0e8 !important;
+}
+[data-theme="dark"] .tm-sec-hd span{
+  color:#f5f0e8 !important;
+}
+
+
+/* ===== v2.0: 矩阵方块「水桶液面」掌握进度 ===== */
+.tm-tile{
+  isolation:isolate;
+}
+.tm-liq{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:0;
+  pointer-events:none;
+  transition:height .45s cubic-bezier(.22,.85,.32,1);
+  border-top:1px solid rgba(255,255,255,.65);
+}
+.tm-wave{
+  position:absolute;
+  left:0;
+  top:-4px;
+  width:200%;
+  height:6px;
+  pointer-events:none;
+  background:radial-gradient(ellipse 25% 100% at 25% 100%, var(--wcol, rgba(105,184,161,.5)) 92%, transparent 94%),
+             radial-gradient(ellipse 25% 100% at 75% 100%, var(--wcol, rgba(105,184,161,.5)) 92%, transparent 94%);
+  opacity:.72;
+  animation:tmWaveDrift 4.6s linear infinite;
+}
+@keyframes tmWaveDrift{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+.tm-t-nm,
+.tm-t-sub{
+  position:relative;
+  z-index:2;
+}
+.tm-t-bad{
+  z-index:3 !important;
+}
+
+
+/* ===== v2.0: 带连线气泡图（手机/电脑均严丝合缝对齐 + 柔和马卡龙色 + 气泡内液面） ===== */
+body.in-map-world .kg-wrap.kg-full{
+  flex:1 1 0 !important;
+  min-height:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:6px !important;
+  overflow:hidden !important;
+}
+.kg-stage{
+  width:100%;
+  max-width:440px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:0;
+}
+.kg-stage .kg-anchors{
+  flex:none !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.kg-stage .kg-anchor{
+  color:var(--ink) !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+}
+.kg-stage .kg-anchor span{
+  color:var(--ink) !important;
+  opacity:.8 !important;
+}
+[data-theme="dark"] .kg-stage .kg-anchor,
+[data-theme="dark"] .kg-stage .kg-anchor span{
+  color:#f5f0e8 !important;
+}
+.kg-stage .kg-svg-box{
+  flex:0 1 auto !important;
+  width:100% !important;
+  aspect-ratio:360 / 430 !important;
+  max-height:calc(100% - 88px) !important;
+  margin:0 auto !important;
+  overflow:hidden !important;
+}
+.kg-stage .kg-svg{
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+}
 
 </style>
 </head>
@@ -2862,10 +3382,12 @@ function renderHome(){
     }
     return true;
   });
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const ps = (typeof window !== 'undefined' && window.innerHeight >= 760) ? 14 : ((typeof window !== 'undefined' && window.innerHeight >= 660) ? 12 : PAGE_SIZE);
+  const hRows = Math.ceil(ps / 2);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ps));
   if(homePage > totalPages) homePage = totalPages;
   if(homePage < 1) homePage = 1;
-  const slice = filtered.slice((homePage - 1) * PAGE_SIZE, homePage * PAGE_SIZE);
+  const slice = filtered.slice((homePage - 1) * ps, homePage * ps);
   const hasFilter = !!(homeStatusFilter || homeTopic || kw);
 
   const tiles = slice.map(q => {
@@ -2887,7 +3409,7 @@ function renderHome(){
   }).join('');
 
   document.getElementById('app').innerHTML = `
-    <div class="home-ten-grid ${homeFanCls}" id="homeTenGrid">${tiles || '<div class="empty-box" style="grid-column:1/-1;grid-row:1/-1">没有匹配的题目</div>'}</div>
+    <div class="home-ten-grid ${homeFanCls}" id="homeTenGrid" style="--hrows:${hRows}">${tiles || '<div class="empty-box" style="grid-column:1/-1;grid-row:1/-1">没有匹配的题目</div>'}</div>
     <div class="home-pager-slim">
       <button type="button" id="pgPrev" ${homePage<=1?'disabled':''}>‹ 上页</button>
       <span>${homePage} / ${totalPages}</span>
@@ -3621,11 +4143,11 @@ const MINFA_NODES = [
   { k:'m17', zone:'家事', x:296, y:322, short:'婚姻家庭' }
 ];
 const KG_ZONES = [
-  { id:'总则', label:'总则', desc:'原则·主体·代理', color:'#2b6cb0', row:'top', ax:60,  ay:0,   keys:['m0','m1','m13','m12','m11','m10','m14','m9'] },
-  { id:'合同', label:'合同', desc:'缔约·效力·履行', color:'#d97706', row:'top', ax:180, ay:0,   keys:['m8','m6','m7'] },
-  { id:'物权', label:'物权', desc:'占有·相邻·所有', color:'#1f8a5b', row:'top', ax:300, ay:0,   keys:['m3','m5','m4'] },
-  { id:'侵权', label:'侵权', desc:'救济·无因·责任', color:'#c84b46', row:'bot', ax:90,  ay:430, keys:['m2','m15','m16'] },
-  { id:'家事', label:'家事', desc:'婚姻·继承·家庭', color:'#c04f86', row:'bot', ax:270, ay:430, keys:['m17'] }
+  { id:'总则', label:'总则', desc:'原则·主体·代理', color:'#6da3d6', rgb:'109,163,214', row:'top', ax:60,  ay:0,   keys:['m0','m1','m13','m12','m11','m10','m14','m9'] },
+  { id:'合同', label:'合同', desc:'缔约·效力·履行', color:'#e5a96f', rgb:'229,169,111', row:'top', ax:180, ay:0,   keys:['m8','m6','m7'] },
+  { id:'物权', label:'物权', desc:'占有·相邻·所有', color:'#69b8a1', rgb:'105,184,161', row:'top', ax:300, ay:0,   keys:['m3','m5','m4'] },
+  { id:'侵权', label:'侵权', desc:'救济·无因·责任', color:'#9a8ac9', rgb:'154,138,201', row:'bot', ax:90,  ay:430, keys:['m2','m15','m16'] },
+  { id:'家事', label:'家事', desc:'婚姻·继承·家庭', color:'#8ab86c', rgb:'138,184,108', row:'bot', ax:270, ay:430, keys:['m17'] }
 ];
 const WM_ZONE_COLORS = {
   '总则': '#2b6cb0',
@@ -3728,7 +4250,7 @@ function renderWorldMapHtml(byTopic){
   const nodeMap = {};
   layout.nodes.forEach(n => { nodeMap[n.k] = n; });
 
-  // 1) 从大类锚点汇聚到各考点气泡的彩色贝塞尔弧线（METR 风格）
+  // 1) 从五大分类锚点汇聚到各考点气泡的彩色贝塞尔弧线
   const anchorRibbons = [];
   if(layout.isBuiltin){
     layout.zones.forEach(z => {
@@ -3742,54 +4264,29 @@ function renderWorldMapHtml(byTopic){
         const sy = z.ay;
         const cy1 = z.row === 'top' ? (sy + (n.y - sy) * 0.56) : (sy - (sy - n.y) * 0.56);
         const cy2 = z.row === 'top' ? (n.y - 26) : (n.y + 26);
-        const sw = Math.max(1.2, Math.min(4.2, 1.0 + Math.sqrt(cnt) * 0.42));
-        anchorRibbons.push(`<path class="kg-edge ${dimmed?'dim':(hi?'hi':'')}" d="M ${sx.toFixed(1)} ${sy} C ${sx.toFixed(1)} ${cy1.toFixed(1)}, ${n.x} ${cy2.toFixed(1)}, ${n.x} ${n.y}" stroke="${z.color}" stroke-width="${sw.toFixed(1)}" stroke-opacity="${hi?0.72:0.30}" stroke-linecap="round"/>`);
+        const sw = Math.max(1.2, Math.min(3.8, 1.0 + Math.sqrt(cnt) * 0.38));
+        anchorRibbons.push(`<path class="kg-edge ${dimmed?'dim':(hi?'hi':'')}" d="M ${sx.toFixed(1)} ${sy} C ${sx.toFixed(1)} ${cy1.toFixed(1)}, ${n.x} ${cy2.toFixed(1)}, ${n.x} ${n.y}" stroke="${z.color}" stroke-width="${sw.toFixed(1)}" stroke-opacity="${hi?0.78:0.38}" stroke-linecap="round"/>`);
       });
     });
   }
 
-  // 2) 考点之间的灰色关联弧线
-  const linkCurves = [];
-  (layout.edges || []).forEach(([ak, bk]) => {
-    const a = nodeMap[ak], b = nodeMap[bk];
-    if(!a || !b) return;
-    const zA = KG_ZONE_BY_KEY[ak], zB = KG_ZONE_BY_KEY[bk];
-    const inFocus = activeZone === 'all' || (zA && zA.id === activeZone) || (zB && zB.id === activeZone);
-    const isSel = selectedWmKey === ak || selectedWmKey === bk;
-    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len, ny = dx / len;
-    const cx = (a.x + b.x) / 2 + nx * Math.min(28, len * 0.14);
-    const cy = (a.y + b.y) / 2 + ny * Math.min(28, len * 0.14);
-    linkCurves.push(`<path class="kg-edge ${!inFocus?'dim':(isSel?'hi':'')}" d="M ${a.x} ${a.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x} ${b.y}" stroke="${isSel?'var(--accent)':'#64748b'}" stroke-width="${isSel?2.1:1.1}" stroke-opacity="${isSel?0.72:0.22}" stroke-dasharray="${isSel?'none':'2 2'}"/>`);
-  });
+  // 2) 跨考点关联虚线
+  const linkCurves = (layout.edges || []).map(([a, b]) => {
+    const na = nodeMap[a], nb = nodeMap[b];
+    if(!na || !nb) return '';
+    const isSelEdge = (selectedWmKey === a || selectedWmKey === b);
+    const za = KG_ZONE_BY_KEY[a], zb = KG_ZONE_BY_KEY[b];
+    const dimmed = activeZone !== 'all' && (!za || za.id !== activeZone) && (!zb || zb.id !== activeZone);
+    const mx = (na.x + nb.x) / 2;
+    const my = (na.y + nb.y) / 2;
+    const dx = nb.x - na.x, dy = nb.y - na.y;
+    const cx = mx - dy * 0.08, cy = my + dx * 0.08;
+    const col = isSelEdge ? ((za && za.color) || '#69b8a1') : 'var(--line)';
+    return `<path class="kg-edge ${dimmed?'dim':''}" d="M ${na.x} ${na.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${nb.x} ${nb.y}" stroke="${col}" stroke-width="${isSelEdge?1.8:1.1}" stroke-dasharray="${isSelEdge?'none':'3 3'}" stroke-opacity="${isSelEdge?0.75:0.55}"/>`;
+  }).join('');
 
-  // 3) 围绕气泡的「实时掌握微点」（1点≈3～4题：绿=已掌握，红=待攻克错题，浅色=未刷）
-  const microDots = [];
-  layout.nodes.forEach((n, ni) => {
-    const tp = byTopic[n.k];
-    if(!tp || !tp.items.length) return;
-    const z = KG_ZONE_BY_KEY[n.k];
-    const col = (z && z.color) || tp.color || '#64748b';
-    const dimmed = activeZone !== 'all' && z && z.id !== activeZone;
-    const r = kgRadius(tp.items.length, maxCnt);
-    const nDots = Math.min(18, Math.max(2, Math.round(tp.items.length / 3.5)));
-    const okDots = Math.round(nDots * (tp.ok / tp.items.length));
-    const badDots = Math.round(nDots * (tp.bad / tp.items.length));
-    const rng = seededRand(ni * 97 + 13);
-    for(let i = 0; i < nDots; i++){
-      const ang = -Math.PI/2 + (i / nDots) * Math.PI * 2 + (rng() - 0.5) * 0.25;
-      const dist = r + 5.5 + rng() * 6.5;
-      const px = Math.max(6, Math.min(layout.W - 6, n.x + Math.cos(ang) * dist));
-      const py = Math.max(8, Math.min(layout.H - 8, n.y + Math.sin(ang) * dist));
-      const dr = 1.45 + rng() * 0.9;
-      let dCol = col, dOp = '0.32';
-      if(i < okDots){ dCol = '#16a34a'; dOp = '0.88'; }
-      else if(i < okDots + badDots){ dCol = '#dc2626'; dOp = '0.88'; }
-      microDots.push(`<circle class="kg-dot ${dimmed?'dim':''}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dr.toFixed(1)}" fill="${dCol}" fill-opacity="${dOp}"/>`);
-    }
-  });
-
-  // 4) 18 个考点气泡 + 掌握度圆环 + 错题红点
+  // 3) 气泡 + clipPath 液面水位 + 掌握度绿环 + 暖杏错题角标
+  const defs = [];
   const bubbles = layout.nodes.map(n => {
     const tp = byTopic[n.k];
     if(!tp || !tp.items.length) return '';
@@ -3797,13 +4294,14 @@ function renderWorldMapHtml(byTopic){
     const pct = Math.round(tp.ok / tot * 100);
     const r = kgRadius(tot, maxCnt);
     const z = KG_ZONE_BY_KEY[n.k];
-    const col = (z && z.color) || tp.color || '#c85a2b';
+    const col = (z && z.color) || tp.color || '#69b8a1';
+    const rgb = (z && z.rgb) || '105,184,161';
     const dimmed = activeZone !== 'all' && z && z.id !== activeZone;
     const isSel = selectedWmKey === n.k;
     const circ = 2 * Math.PI * (r + 2.5);
     const dashOffset = circ * (1 - pct / 100);
     const lbl = n.short || TOPICS[n.k] || n.k;
-    const fs = r >= 32 ? 11.4 : (r >= 26 ? 9.8 : 8.4);
+    const fs = r >= 32 ? 11.2 : (r >= 26 ? 9.6 : 8.3);
     let line1 = lbl, line2 = '';
     if(lbl.includes('·')){
       const parts = lbl.split('·');
@@ -3813,29 +4311,34 @@ function renderWorldMapHtml(byTopic){
       line1 = lbl.slice(0, 2);
       line2 = lbl.slice(2);
     }
-    // 气泡内若隐若现的大号灰度题量水印
-    const wmFs = Math.round(r * (tot >= 10 ? 0.96 : 1.15));
-    const watermark = `<text x="0" y="${Math.round(wmFs * 0.34)}" text-anchor="middle" fill="rgba(255,255,255,0.18)" font-size="${wmFs}" font-weight="900" style="pointer-events:none">${tot}</text>`;
+    // 气泡内水桶液面（clipPath 裁切成圆形）
+    const clipId = `kgClip_${n.k}`;
+    defs.push(`<clipPath id="${clipId}"><circle cx="0" cy="0" r="${r-0.6}"/></clipPath>`);
+    const fillH = (r * 2) * (pct / 100);
+    const fillY = r - fillH;
+    const liqColor = pct >= 100 ? 'rgba(84,186,138,0.52)' : `rgba(${rgb},0.52)`;
+    const liqSvg = pct > 0
+      ? `<rect x="${-r}" y="${fillY.toFixed(1)}" width="${r*2}" height="${fillH.toFixed(1)}" fill="${liqColor}" clip-path="url(#${clipId})"/>`
+      : '';
     const textSvg = line2
-      ? `<text x="0" y="${r>=28 ? -fs*0.62 : -fs*0.58}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="800">${esc(line1)}</text>
-         <text x="0" y="${r>=28 ? fs*0.48 : fs*0.44}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="800">${esc(line2)}</text>`
-      : `<text x="0" y="${r>=28 ? -2 : -1}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="800">${esc(line1)}</text>`;
-    // 气泡内清晰显示当前刷题进度（例如 0% / 35% 或 12/67）
+      ? `<text x="0" y="${r>=28 ? -fs*0.58 : -fs*0.52}" text-anchor="middle" fill="var(--ink)" font-size="${fs}" font-weight="800">${esc(line1)}</text>
+         <text x="0" y="${r>=28 ? fs*0.48 : fs*0.46}" text-anchor="middle" fill="var(--ink)" font-size="${fs}" font-weight="800">${esc(line2)}</text>`
+      : `<text x="0" y="${r>=28 ? -1 : 0}" text-anchor="middle" fill="var(--ink)" font-size="${fs}" font-weight="800">${esc(line1)}</text>`;
     const progTxt = r >= 30 ? `${tp.ok}/${tot} · ${pct}%` : `${pct}%`;
-    const progFs = r >= 30 ? 7.8 : 7.2;
-    const progY = r >= 30 ? Math.round(r * 0.56) : Math.round(r * 0.62);
-    const progSvg = `<text x="0" y="${progY}" text-anchor="middle" fill="${pct>0?'#dcfce7':'rgba(255,255,255,0.88)'}" font-size="${progFs}" font-weight="800">${progTxt}</text>`;
+    const progFs = r >= 30 ? 7.6 : 7.0;
+    const progY = r >= 30 ? Math.round(r * 0.58) : Math.round(r * 0.62);
+    const progSvg = `<text x="0" y="${progY}" text-anchor="middle" fill="var(--sub)" font-size="${progFs}" font-weight="800">${progTxt}</text>`;
     const badBadge = tp.bad > 0 ? `<g transform="translate(${(r*0.72).toFixed(1)},${(-r*0.72).toFixed(1)})">
-        <circle r="7.5" fill="#dc2626" stroke="var(--surface)" stroke-width="1.5"/>
+        <circle r="7.5" fill="rgba(217,130,88,.92)" stroke="var(--surface)" stroke-width="1.5"/>
         <text y="2.8" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="800">${tp.bad}</text>
       </g>` : '';
     return `<g class="kg-bubble ${dimmed?'dim':''} ${isSel?'sel':''}" data-wmk="${n.k}" transform="translate(${n.x},${n.y})">
       <g class="kg-ring-hit">
-        ${isSel ? `<circle r="${r+6}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity="0.45"/>` : ''}
-        <circle r="${r+2.5}" fill="none" stroke="var(--line)" stroke-width="3.0"/>
-        ${pct > 0 ? `<circle r="${r+2.5}" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" transform="rotate(-90)"/>` : ''}
-        <circle r="${r}" fill="${col}" fill-opacity="${isSel?1:0.93}" stroke="var(--surface)" stroke-width="${isSel?2:1.2}"/>
-        ${watermark}
+        ${isSel ? `<circle r="${r+6}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity="0.55"/>` : ''}
+        <circle r="${r+2.5}" fill="none" stroke="var(--line)" stroke-width="2.6"/>
+        ${pct > 0 ? `<circle r="${r+2.5}" fill="none" stroke="#3aa876" stroke-width="3.0" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" transform="rotate(-90)"/>` : ''}
+        <circle r="${r}" fill="rgba(${rgb},0.16)" stroke="${col}" stroke-width="${isSel?2:1.2}" stroke-opacity="${isSel?0.95:0.55}"/>
+        ${liqSvg}
         ${textSvg}
         ${progSvg}
         ${badBadge}
@@ -3843,14 +4346,13 @@ function renderWorldMapHtml(byTopic){
     </g>`;
   }).join('');
 
-  // 顶部 3 大类 / 底部 2 大类锚点卡片（100% 铺满宽度，零左右滑动）
   const anchorBtn = z => {
     const zTot = z.keys.reduce((s,k) => s + ((byTopic[k] && byTopic[k].items.length) || 0), 0);
     const zOk  = z.keys.reduce((s,k) => s + ((byTopic[k] && byTopic[k].ok) || 0), 0);
     const zPct = zTot ? Math.round(zOk / zTot * 100) : 0;
     const isOn = activeZone === z.id;
     const dim  = activeZone !== 'all' && !isOn;
-    return `<button type="button" class="kg-anchor ${isOn?'on':''} ${dim?'dim':''}" data-kgz="${z.id}" style="background:${z.color}">
+    return `<button type="button" class="kg-anchor ${isOn?'on':''} ${dim?'dim':''}" data-kgz="${z.id}" style="background:rgba(${z.rgb || '105,184,161'},0.58)">
       <b>${esc(z.label)}</b>
       <span>${zTot}题 · ${zPct}%</span>
     </button>`;
@@ -3859,24 +4361,15 @@ function renderWorldMapHtml(byTopic){
   const botAnchors = layout.isBuiltin ? `<div class="kg-anchors bot">${layout.zones.filter(z=>z.row==='bot').map(anchorBtn).join('')}</div>` : '';
 
   return `<div class="kg-wrap kg-full" id="kgWrap">
-    <div class="kg-all-bar">
-      <span class="kg-all-hint">${activeZone==='all' ? '上下双排固定大类 · 点气泡看详情' : `当前高亮：<b>${esc(activeZone)}</b> · 再点一次还原`}</span>
-      <button type="button" class="kg-reset-btn ${activeZone==='all'?'on':''}" id="kgAllBtn">全景</button>
-    </div>
-    ${topAnchors}
-    <div class="kg-svg-box">
-      <svg class="kg-svg" viewBox="0 0 ${layout.W} ${layout.H}" preserveAspectRatio="xMidYMid meet">
-        <g>${anchorRibbons.join('')}</g>
-        <g>${linkCurves.join('')}</g>
-        <g>${microDots.join('')}</g>
-        <g>${bubbles}</g>
-      </svg>
-    </div>
-    ${botAnchors}
-    <div class="kg-legend">
-      <span><i style="background:#16a34a"></i>绿环/绿点=掌握</span>
-      <span><i style="background:#dc2626"></i>红标/红点=错题</span>
-      <span>底字=题量</span>
+    <div class="kg-stage">
+      ${topAnchors}
+      <div class="kg-svg-box">
+        <svg class="kg-svg" viewBox="0 0 ${layout.W} ${layout.H}" preserveAspectRatio="xMidYMid meet">
+          <defs>${defs.join('')}</defs>
+          <g>${bubbles}</g>
+        </svg>
+      </div>
+      ${botAnchors}
     </div>
   </div>
   ${renderWorldSheetHtml(byTopic, layout)}`;
@@ -3912,8 +4405,6 @@ function bindWorldMap(byTopic){
       renderMap();
     };
   });
-  const allBtn = document.getElementById('kgAllBtn');
-  if(allBtn) allBtn.onclick = () => { wmFocus = 'all'; renderMap(); };
   document.querySelectorAll('.kg-bubble[data-wmk]').forEach(g => {
     g.onclick = () => {
       selectedWmKey = g.dataset.wmk;
@@ -4405,8 +4896,7 @@ function mergeStates(local, inc){
   Object.keys(inc.q || {}).forEach(k => {
     const a = local.q && local.q[k];
     const b = inc.q[k];
-    if(b2){ b2.textContent = tot; b2.style.display = tot > 0 ? '' : 'none'; }
-  if(!b) return;
+if(!b) return;
     if(!a || (b.last||0) > (a.last||0) || ((b.last||0) === (a.last||0) && (b.done||0) > (a.done||0))){
       out.q[k] = Object.assign({}, b);
       mergedQ++;
@@ -4415,8 +4905,7 @@ function mergeStates(local, inc){
   Object.keys(inc.wb || {}).forEach(k => {
     const a = local.wb && local.wb[k];
     const b = inc.wb[k];
-    if(b2){ b2.textContent = tot; b2.style.display = tot > 0 ? '' : 'none'; }
-  if(!b) return;
+if(!b) return;
     const ta = a ? (a.last || (local.q&&local.q[k]&&local.q[k].last) || a.due || 0) : -1;
     const tb = b.last || (inc.q&&inc.q[k]&&inc.q[k].last) || b.due || 0;
     if(!a || tb > ta || (tb === ta && (b.graduated && !a.graduated))){
@@ -4426,8 +4915,7 @@ function mergeStates(local, inc){
   Object.keys(inc.sm2 || {}).forEach(k => {
     const a = local.sm2 && local.sm2[k];
     const b = inc.sm2[k];
-    if(b2){ b2.textContent = tot; b2.style.display = tot > 0 ? '' : 'none'; }
-  if(!b) return;
+if(!b) return;
     if(!a || (b.last||0) > (a.last||0) || ((b.last||0) === (a.last||0) && (b.rep||0) > (a.rep||0))){
       out.sm2[k] = Object.assign({}, b);
       mergedC++;

@@ -75,9 +75,17 @@ jobs:
       - name: 替换安卓桌面图标为「心流刷题」
         run: |
           if [ -f "icons/icon-512.png" ]; then
-            python3 - << 'PYEOF'
-          import os, subprocess
-          subprocess.run(["python3", "-m", "pip", "install", "-q", "pillow"], check=False)
+            PY=python3
+            if ! "$PY" -c "import PIL" 2>/dev/null; then
+              "$PY" -m pip install --break-system-packages -q pillow \
+                || "$PY" -m pip install -q pillow \
+                || (python3 -m venv /tmp/iconenv && /tmp/iconenv/bin/pip install -q pillow && true)
+              if [ -x /tmp/iconenv/bin/python ]; then
+                PY=/tmp/iconenv/bin/python
+              fi
+            fi
+            "$PY" - << 'PYEOF'
+          import os
           from PIL import Image, ImageDraw
           src = Image.open("icons/icon-512.png").convert("RGBA")
           sizes = {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}
